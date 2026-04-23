@@ -15,10 +15,10 @@ app.use(cors({
 app.use(express.json());
 
 /* ================= DATABASE ================= */
-mongoose
-  .connect("mongodb://127.0.0.1:27017/campus_lostfound_clean")
-  .then(() => console.log("✅ Connected to DB"))
-  .catch((err) => console.log(err));
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("DB Connected"))
+  .catch(err => console.log(err));
+
 
 mongoose.connection.on("connected", () => {
   console.log("👉 DB NAME:", mongoose.connection.name);
